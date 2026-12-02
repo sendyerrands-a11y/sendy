@@ -587,8 +587,10 @@ p { margin: 0; }
 .app__list li { display: flex; align-items: flex-start; gap: 11px; font-size: 15.5px; }
 .app__list svg { flex: none; margin-top: 3px; color: var(--pink); }
 .app__stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-/* Not links. The apps are not published, and a button that looks live but goes
-   nowhere is worse than a label that tells the truth. */
+/* The dashed border is the signal for "not published yet" -- a button that
+   looks live but goes nowhere is worse than a label that tells the truth.
+   Android is now a real download, so it gets --live and a solid border; iOS
+   keeps the dashed label, because there is still no iOS build to point at. */
 .store-tag {
   display: inline-flex; align-items: center; gap: 10px;
   border: 1.5px dashed var(--line);
@@ -599,6 +601,16 @@ p { margin: 0; }
 .store-tag svg { flex: none; }
 .store-tag small { display: block; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; }
 .store-tag b { font-size: 14.5px; color: var(--ink); }
+/* Explicit, because this one is an <a> and would otherwise be underlined. */
+a.store-tag { text-decoration: none; }
+.store-tag--live {
+  border-style: solid;
+  border-color: var(--ink);
+  color: var(--ink);
+  transition: background .15s ease, color .15s ease;
+}
+.store-tag--live:hover, .store-tag--live:focus-visible { background: var(--ink); color: #fff; }
+.store-tag--live:hover b, .store-tag--live:focus-visible b { color: #fff; }
 .app__art {
   background: var(--pink-wash);
   border-radius: var(--r-panel);
